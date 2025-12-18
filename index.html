@@ -2,104 +2,116 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<title>Campus Montoya Ruiz Díaz</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campus Montoya Ruis Díaz</title>
 <style>
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f2f2;color:#222}
-header{background:#003366;color:#fff;padding:16px 24px;display:flex;align-items:center;gap:15px}
-header h1{margin:0;font-size:24px}
-main{max-width:1100px;margin:24px auto;padding:0 16px}
-.card{background:#fff;border-radius:8px;padding:20px;margin-bottom:22px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
-h2,h3{color:#003366}
-label{display:block;margin-top:10px}
-input{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #ccc}
-button{margin-top:14px;padding:10px 16px;background:#003366;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
-button:hover{background:#002244}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.img{height:160px;border-radius:8px;background:linear-gradient(135deg,#dcdcdc,#bdbdbd);display:flex;align-items:center;justify-content:center;font-weight:bold;color:#555;text-align:center}
-.banner{background:#c62828;color:#fff;padding:12px;font-weight:900;border-radius:6px;text-align:center;font-size:18px}
-.bold{font-weight:bold}
-.left{text-align:left}
-footer{text-align:center;color:#666;padding:18px}
-nav a{color:#fff;margin-right:16px;text-decoration:none;font-weight:bold}
-nav a:hover{text-decoration:underline}
+:root{
+  --azul:#0b2e4e;
+  --azul2:#123f6d;
+  --gris:#f3f5f7;
+  --rojo:#b00000;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--gris);color:#1b1b1b}
+header{background:var(--azul);color:#fff}
+.top{max-width:1100px;margin:auto;padding:18px}
+.top h1{margin:0;font-size:26px}
+.top p{margin:4px 0 0;opacity:.9}
+nav{background:var(--azul2)}
+nav .nav{max-width:1100px;margin:auto;display:flex;gap:18px;padding:10px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+.hero{
+  background:url("https://images.unsplash.com/photo-1546519638-68e109498ffc") center/cover;
+  height:240px; position:relative
+}
+.hero::after{
+  content:""; position:absolute; inset:0; background:rgba(0,0,0,.35)
+}
+.hero .txt{
+  position:absolute; bottom:20px; left:20px; color:#fff
+}
+.container{max-width:1100px;margin:auto;padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:22px}
+.card h3{margin-top:0}
+.login{max-width:420px;margin:auto}
+input,button{width:100%;padding:12px;border-radius:6px;border:1px solid #cfd6dd}
+button{background:var(--azul);color:#fff;border:none;font-size:16px;font-weight:700}
+.notice{background:var(--rojo);color:#fff;padding:14px;font-weight:800;text-align:center;border-radius:6px}
+.hidden{display:none}
+footer{background:#0b2e4e;color:#fff}
+footer .f{max-width:1100px;margin:auto;padding:14px;text-align:center;font-size:13px;opacity:.9}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Campus Montoya Ruis Díaz</h1>
-  <nav>
-    <a href="#login">Acceso</a>
-    <a href="#carreras">Carreras</a>
-    <a href="#imagenes">Campus</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+  <div class="top">
+    <h1>Campus Montoya Ruiz Díaz</h1>
+    <p>Sistema Académico Institucional</p>
+  </div>
 </header>
 
-<main>
-
-<section id="login" class="card">
-  <h2>Acceso al Campus Virtual</h2>
-  <p>Ingrese utilizando su <strong>DNI</strong> como usuario y contraseña.</p>
-  <label>DNI (Usuario)</label>
-  <input type="text" placeholder="Ingrese su DNI">
-  <label>Contraseña</label>
-  <input type="password" placeholder="Ingrese su contraseña">
-  <button onclick="login()">Iniciar sesión</button>
-</section>
-
-<section id="aviso" class="card" style="display:none;">
-  <div class="banner">¡AVISO IMPORTANTE!</div>
-  <p class="bold left" style="margin-top:14px;">Estimado Estudiante del ISARM</p>
-  <p class="left">
-    <strong>Informamos</strong> que la página web de la Facultad ISARM se encuentra
-    temporalmente inhabilitada debido a trabajos de mantenimiento. Estaremos trabajando
-    para restablecer el servicio a la brevedad. Por favor, intenté acceder nuevamente más tarde.
-  </p>
-  <p class="bold left">Atte. Secretaría Académica ISARM</p>
-</section>
-
-<section id="carreras" class="card">
-  <h2>Oferta Académica</h2>
-  <ul>
-    <li>Profesorado en Educación Física</li>
-    <li>Profesorado de Educación Inicial</li>
-    <li>Profesorado de Educación Primaria</li>
-    <li>Tecnicaturas Superiores</li>
-  </ul>
-</section>
-
-<section id="imagenes" class="card">
-  <h2>Sector Educación Física – Campus</h2>
-  <div class="grid">
-    <div class="img">Cancha deportiva</div>
-    <div class="img">Gimnasio institucional</div>
-    <div class="img">Entrenamiento académico</div>
-    <div class="img">Espacios verdes</div>
+<nav>
+  <div class="nav">
+    <a href="#">Inicio</a>
+    <a href="#">Carreras</a>
+    <a href="#">Foros</a>
+    <a href="#">Educación Física</a>
+    <a href="#">Secretaría</a>
   </div>
-</section>
+</nav>
 
-<section id="contacto" class="card">
-  <h2>Contacto Institucional</h2>
-  <p><strong>Dirección:</strong> Ayacucho 1962, Posadas, Misiones</p>
-  <p><strong>Email:</strong> info@campusmontoyard.edu.ar</p>
-  <p><strong>Teléfono:</strong> (0376) 444-0000</p>
-</section>
+<div class="hero">
+  <div class="txt">
+    <h2>Educación Física y Vida Universitaria</h2>
+    <p>Acceso al Campus Académico</p>
+  </div>
+</div>
 
-</main>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <h3>Ingreso al Campus</h3>
+      <div class="login" id="login">
+        <input placeholder="DNI">
+        <input type="password" placeholder="Contraseña">
+        <button onclick="entrar()">Ingresar</button>
+      </div>
+      <div id="error" class="hidden">
+        <div class="notice">¡AVISO IMPORTANTE!</div>
+        <p><strong>Estimado Estudiante del ISARM</strong></p>
+        <p>
+          Informamos que la página Web de la Facultad ISARM se encuentra temporalmente
+          inhabilitada debido a trabajos de mantenimiento.
+          Estaremos trabajando para restablecer el servicio a la brevedad.
+          Por favor, intente acceder más tarde.
+        </p>
+        <p><strong>Atte. Secretaría Académica ISARM</strong></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Información Institucional</h3>
+      <p>Accedé a contenidos académicos, foros estudiantiles y novedades del área de Educación Física.</p>
+      <p>Este sitio presenta una interfaz institucional con fines de demostración del campus.</p>
+    </div>
+  </div>
+</div>
 
 <footer>
-© 2025 Campus Montoya Ruis Díaz
+  <div class="f">
+    © Campus Montoya Ruiz Díaz — Sitio institucional de demostración
+  </div>
 </footer>
 
 <script>
-function login(){
-  document.getElementById('login').style.display='none';
-  document.getElementById('aviso').style.display='block';
-  window.open(window.location.href,'_blank');
+function entrar(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("error").classList.remove("hidden");
 }
 </script>
 
 </body>
-  </html>
+</html>
